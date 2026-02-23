@@ -2,8 +2,8 @@
 import { createClient } from '@supabase/supabase-js';
 import * as fs from 'fs';
 
-const SUPABASE_URL = "https://jeqotvuzlygdrexfduct.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplcW90dnV6bHlnZHJleGZkdWN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg1MjEyMzQsImV4cCI6MjA4NDA5NzIzNH0.YNYg5z9OyYpJT1ISKHDsUMkCvRxhvEyryi0072h-SH4";
+const SUPABASE_URL = "https://ikcbyfzpfqtmyiwtyhzp.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlrY2J5ZnpwZnF0bXlpd3R5aHpwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTYzMzU3MCwiZXhwIjoyMDg3MjA5NTcwfQ.jkdnVmh9a4ECMDGLOa8FhbckZCsEhGkd2eGdlTCvv2g";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 

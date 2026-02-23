@@ -174,9 +174,15 @@ const mapEnrollmentFromApi = (data: any): Enrollment => ({
 const mapCourseToApi = (data: any) => {
     const mapped: any = { ...data };
     if (mapped.instructorId) { mapped.instructor_id = mapped.instructorId; delete mapped.instructorId; }
-    if (mapped.isFree !== undefined) { mapped.is_free = mapped.isFree; delete mapped.isFree; }
     if (mapped.isPublished !== undefined) { mapped.is_published = mapped.isPublished; delete mapped.isPublished; }
-    if (mapped.enrolledCount !== undefined) { delete mapped.enrolledCount; }
+
+    // Remove fields that don't exist in the database schema
+    delete mapped.instructor;
+    delete mapped.isFree;
+    delete mapped.is_free;
+    delete mapped.enrolledCount;
+    delete mapped.enrolled_count;
+
     if (mapped.level) { mapped.level = mapped.level.toUpperCase(); }
     return mapped;
 };
@@ -199,7 +205,7 @@ export const CourseProvider = ({ children }: { children: ReactNode }) => {
         enabled: !!user,
         queryFn: async () => {
             try {
-                const data = await api.enrollments.list();
+                const data = await api.enrollments.list(user?.id);
                 return data.map(mapEnrollmentFromApi);
             } catch (error) {
                 console.warn("Failed to fetch enrollments", error);
@@ -269,7 +275,7 @@ export const CourseProvider = ({ children }: { children: ReactNode }) => {
     // --- Mutations ---
 
     const createCourseMutation = useMutation({
-        mutationFn: api.courses.create,
+        mutationFn: (data: any) => api.courses.create(data, user?.id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['courses'] });
             toast.success("Course created!");
@@ -293,7 +299,7 @@ export const CourseProvider = ({ children }: { children: ReactNode }) => {
     });
 
     const enrollMutation = useMutation({
-        mutationFn: api.courses.enroll,
+        mutationFn: (courseId: string) => api.courses.enroll(courseId, user?.id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['enrollments'] });
             toast.success("Enrolled successfully!");
